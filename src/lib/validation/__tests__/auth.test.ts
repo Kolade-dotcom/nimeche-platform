@@ -48,11 +48,12 @@ describe("joining", () => {
     fullName: "Jane Doe",
     email: "jane.doe@tech-u.edu.ng",
     password: "eight888",
+    matricNo: "125/22/1/0178",
     department: "MECHANICAL",
     level: "400",
   };
 
-  it("accepts the five fields", () => {
+  it("accepts a complete member application", () => {
     expect(joinSchema.safeParse(valid).success).toBe(true);
   });
 

@@ -349,7 +349,7 @@ export function AttendanceCapture({
           <ul className="divide-border divide-y rounded-lg border">
             {filtered.length === 0 && (
               <li className="text-muted-foreground px-4 py-6 text-center text-sm">
-                No members match your search.
+                {search.trim() ? "No members match your search." : "No registered members yet. Use Walk-in to check someone in."}
               </li>
             )}
             {filtered.map((member) => {
@@ -401,7 +401,7 @@ export function AttendanceCapture({
           <p className="text-muted-foreground text-sm">
             Search for a member not in the registered list to register and check them in.
           </p>
-          <div className="flex gap-2">
+          <div className="flex flex-col gap-2 sm:flex-row">
             <Input
               type="search"
               placeholder="Name or matric number…"
@@ -422,7 +422,7 @@ export function AttendanceCapture({
             </Button>
           </div>
           {walkinResult && (
-            <p
+            <p role="status"
               className={cn(
                 "text-sm font-medium",
                 walkinResult.ok ? "text-primary-text" : "text-danger"

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { format } from "date-fns";
 import { auth } from "@/auth";
@@ -13,7 +14,7 @@ import { HeroCertificate } from "@/components/hero-certificate";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { getPublicEventList } from "@/lib/events/queries";
+import { getUpcomingPublicEvents } from "@/lib/events/queries";
 import { getPublishedAlbums } from "@/lib/gallery/queries";
 import { EventKind } from "@prisma/client";
 
@@ -47,7 +48,7 @@ const FEATURES = [
 const STEPS = [
   {
     title: "Join",
-    body: "Name, Tech-U email, password, department, level. Five fields.",
+    body: "Use your Tech-U email and matric number to apply.",
   },
   {
     title: "Attend",
@@ -64,23 +65,19 @@ const STEPS = [
 ];
 
 export default async function HomePage() {
-  const [session, { upcoming }, albums] = await Promise.all([
-    auth(),
-    getPublicEventList(),
-    getPublishedAlbums(),
-  ]);
+  const session = await auth();
 
   return (
     <>
       {/* ---------------------------------------------------------- hero */}
-      <section className="mx-auto w-full max-w-[1180px] px-4 py-12 sm:px-7 lg:py-16">
-        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-14">
+      <section className="home-hero mx-auto w-full max-w-[1180px] px-4 py-12 sm:px-7 lg:py-16">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(360px,0.86fr)] lg:gap-14">
           <div className="flex flex-col gap-5">
             <span className="text-muted-foreground text-[11px] font-semibold tracking-[0.09em] uppercase">
               NiMechE-SF &middot; Tech-U student branch
             </span>
             <h1 className="max-w-[20ch] text-[28px] font-bold sm:text-[38px]">
-              The work you do here should still count after you graduate.
+              Build your engineering record at Tech-U.
             </h1>
             <p className="text-muted-foreground max-w-[60ch] text-base/relaxed sm:text-[17px]">
               We run plant visits, workshops and competitions for mechanical and
@@ -90,11 +87,12 @@ export default async function HomePage() {
             <div className="mt-1 flex flex-wrap gap-3">
               <Button asChild>
                 <Link href={session?.user ? "/me" : "/join"}>
-                  {session?.user ? "Go to your dashboard" : "Join NiMechE-SF"} <ArrowRightIcon />
+                  {session?.user ? "Go to your dashboard" : "Join NiMechE-SF"}{" "}
+                  <ArrowRightIcon />
                 </Link>
               </Button>
               <Button variant="outline" asChild>
-                <Link href="/events">See what is on</Link>
+                <Link href="/events">Explore events</Link>
               </Button>
             </div>
             <p className="text-muted-foreground text-[13px]">
@@ -110,12 +108,7 @@ export default async function HomePage() {
       {/* ------------------------------------------------------ features */}
       <section className="mx-auto w-full max-w-[1180px] px-4 py-12 sm:px-7 lg:py-16">
         <div className="mb-7 flex max-w-[56ch] flex-col gap-3">
-          <h2 className="text-[22px] font-bold sm:text-[28px]">
-            What membership actually gets you
-          </h2>
-          <p className="text-muted-foreground text-[17px]">
-            Three things, and none of them is a group chat.
-          </p>
+          <h2 className="text-[22px] font-bold sm:text-[28px]">Your membership</h2>
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -163,36 +156,9 @@ export default async function HomePage() {
           </Link>
         </div>
 
-        {upcoming.length === 0 ? (
-          <p className="text-muted-foreground">No events published yet. Check back soon.</p>
-        ) : (
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {upcoming.slice(0, 3).map((event) => (
-              <li key={event.id}>
-                <Link
-                  href={`/events/${event.slug}`}
-                  className="border-border bg-surface shadow-e1 hover:bg-muted flex h-full items-start gap-4 rounded-lg border p-5 transition-colors"
-                >
-                  <div className="bg-primary text-primary-foreground w-13 shrink-0 rounded-md py-2 text-center">
-                    <div className="font-heading text-lg leading-none font-bold">
-                      {format(event.startsAt, "dd")}
-                    </div>
-                    <div className="mt-0.5 text-[10px] font-semibold tracking-[0.08em]">
-                      {format(event.startsAt, "MMM").toUpperCase()}
-                    </div>
-                  </div>
-                  <span className="flex min-w-0 flex-col gap-2">
-                    <Badge>{KIND_LABELS[event.kind]}</Badge>
-                    <span className="font-heading text-base font-bold">{event.title}</span>
-                    <span className="text-muted-foreground text-sm">
-                      {event.mode === "ONLINE" ? "Online" : event.location ?? "Location to be announced"}
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
+        <Suspense fallback={<p role="status">Loading upcoming events…</p>}>
+          <UpcomingEvents />
+        </Suspense>
       </section>
 
       {/* ------------------------------------------------------- gallery */}
@@ -204,7 +170,10 @@ export default async function HomePage() {
               Photographs and video from every event, project and competition we run.
             </p>
           </div>
-          <Link href="/gallery" className="flex items-center gap-1 text-[15px] font-semibold">
+          <Link
+            href="/gallery"
+            className="flex items-center gap-1 text-[15px] font-semibold"
+          >
             Browse gallery <ChevronRightIcon className="size-4" />
           </Link>
         </div>
@@ -214,23 +183,9 @@ export default async function HomePage() {
           aspect ratio of their own. A tile that does both overflows its
           section, which is exactly what went wrong in the design once.
         */}
-        {albums.length === 0 ? (
-          <p className="text-muted-foreground">No albums have been published yet.</p>
-        ) : (
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {albums.slice(0, 3).map((album) => (
-              <li key={album.id}>
-                <Link href={`/gallery/${album.slug}`} className="border-border bg-surface hover:bg-muted block rounded-lg border p-5 transition-colors">
-                  <span className="font-heading font-bold">{album.title}</span>
-                  <span className="text-muted-foreground mt-2 block text-sm">
-                    {album._count.items} {album._count.items === 1 ? "photo" : "photos"}
-                    {album.eventTitle ? ` · ${album.eventTitle}` : ""}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
+        <Suspense fallback={<p role="status">Loading gallery albums…</p>}>
+          <GalleryPreview />
+        </Suspense>
       </section>
 
       {/* ----------------------------------------------------- verify CTA */}
@@ -254,5 +209,89 @@ export default async function HomePage() {
         </div>
       </section>
     </>
+  );
+}
+
+async function UpcomingEvents() {
+  const upcoming = await getUpcomingPublicEvents(3).catch((error: unknown) => {
+    console.error(
+      "Homepage upcoming query failed",
+      error instanceof Error ? error.name : "Unknown error"
+    );
+    return null;
+  });
+  if (!upcoming)
+    return (
+      <p className="text-muted-foreground">
+        Upcoming events are temporarily unavailable. Please check again shortly.
+      </p>
+    );
+  return upcoming.length === 0 ? (
+    <p className="text-muted-foreground">No events published yet. Check back soon.</p>
+  ) : (
+    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {upcoming.map((event) => (
+        <li key={event.id}>
+          <Link
+            href={`/events/${event.slug}`}
+            className="border-border bg-surface shadow-e1 hover:bg-muted flex h-full items-start gap-4 rounded-lg border p-5 transition-colors"
+          >
+            <div className="bg-primary text-primary-foreground w-13 shrink-0 rounded-md py-2 text-center">
+              <div className="font-heading text-lg leading-none font-bold">
+                {format(event.startsAt, "dd")}
+              </div>
+              <div className="mt-0.5 text-[10px] font-semibold tracking-[0.08em]">
+                {format(event.startsAt, "MMM").toUpperCase()}
+              </div>
+            </div>
+            <span className="flex min-w-0 flex-col gap-2">
+              <Badge>{KIND_LABELS[event.kind]}</Badge>
+              <span className="font-heading text-base font-bold">{event.title}</span>
+              <span className="text-muted-foreground text-sm">
+                {event.mode === "ONLINE"
+                  ? "Online"
+                  : (event.location ?? "Location to be announced")}
+              </span>
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+async function GalleryPreview() {
+  const albums = await getPublishedAlbums(3).catch((error: unknown) => {
+    console.error(
+      "Homepage albums query failed",
+      error instanceof Error ? error.name : "Unknown error"
+    );
+    return null;
+  });
+  if (!albums)
+    return (
+      <p className="text-muted-foreground">
+        Gallery albums are temporarily unavailable. Please check again shortly.
+      </p>
+    );
+  return albums.length === 0 ? (
+    <p className="text-muted-foreground">No albums have been published yet.</p>
+  ) : (
+    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {albums.map((album) => (
+        <li key={album.id}>
+          <Link
+            href={`/gallery/${album.slug}`}
+            className="border-border bg-surface hover:bg-muted block rounded-lg border p-5 transition-colors"
+          >
+            <span className="font-heading font-bold">{album.title}</span>
+            <span className="text-muted-foreground mt-2 block text-sm">
+              {album._count.items} {album._count.items === 1 ? "photo" : "photos"}
+              {album.eventTitle ? ` · ${album.eventTitle}` : ""}
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }

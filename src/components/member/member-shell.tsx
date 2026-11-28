@@ -3,9 +3,10 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BellIcon, LogOutIcon, MenuIcon, XIcon } from "lucide-react";
+import { LogOutIcon, MenuIcon, XIcon } from "lucide-react";
 
 import { BrandLockup } from "@/components/brand-mark";
+import { MemberAppStatus } from "@/components/member/app-status";
 import { MemberAvatar } from "@/components/member/member-avatar";
 import {
   ACCOUNT_NAV,
@@ -75,18 +76,10 @@ export function MemberShell({
             {titleFor(pathname)}
           </h2>
           <ThemeToggle />
-          <Button
-            variant="ghost"
-            size="icon"
-            className="size-10"
-            aria-label="Notifications"
-            disabled
-          >
-            <BellIcon className="size-[18px]" />
-          </Button>
           <MemberAvatar fullName={fullName} title={execTitle} />
         </header>
 
+        <MemberAppStatus />
         {menuOpen ? (
           <nav
             id="member-menu"
@@ -113,7 +106,7 @@ export function MemberShell({
 
         {/* The bottom bar is fixed and overlays the page, so the last card on a
             phone needs room to clear it. 84px is the bar plus its safe area. */}
-        <main className="mx-auto w-full max-w-[1120px] flex-1 px-4 pt-6 pb-[84px] sm:px-6 lg:px-8 lg:pb-10">
+        <main id="main-content" className="mx-auto w-full max-w-[1120px] flex-1 px-4 pt-6 pb-[calc(5rem+env(safe-area-inset-bottom))] sm:px-6 lg:px-8 lg:pb-10">
           {children}
         </main>
       </div>

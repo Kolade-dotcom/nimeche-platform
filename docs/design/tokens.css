@@ -29,7 +29,7 @@
   /* --- Ramps ------------------------------------------------------------ */
   --green-50:  #E8F7EE;  --green-100: #C6EBD5;  --green-200: #8BD3AC;
   --green-300: #3FBF7A;  --green-400: #16A75F;  --green-500: #008A45;
-  --green-600: #00793D;  --green-700: #00713A;  --green-800: #005C30;
+  --green-600: #00793D;  --green-700: #126046;  --green-800: #005C30;
   --green-900: #004226;  --green-950: #0C2318;
 
   --orange-50:  #FFF3EA; --orange-100: #FFE1CC; --orange-200: #FDC29A;
@@ -41,7 +41,7 @@
 
   --teal-50: #E6F5F7; --teal-300: #4FC3D4; --teal-600: #0E6E7A; --teal-700: #0B6470;
 
-  --n-0:   #FFFFFF; --n-25:  #F7F9F7; --n-50:  #EFF3F0; --n-100: #E3E9E5;
+  --n-0:   #FFFFFF; --n-25:  #F7F6F0; --n-50:  #EFF3F0; --n-100: #E3E9E5;
   --n-200: #CFD8D2; --n-300: #B0BDB5; --n-400: #75857B; --n-500: #56655C;
   --n-600: #3F4C45; --n-700: #2C3831; --n-800: #18231C; --n-900: #0F1712;
   --n-950: #080D0A;
@@ -85,7 +85,7 @@
   /* Full-bleed green band. Pinned to one value in BOTH themes, because white
    * text always sits on it: --primary lightens to #3FBF7A in dark, where white
    * on it measures 2.35:1 and fails. Never substitute --primary here. */
-  --band:            var(--green-700);
+  --band:            #103c31;
 
   /* --- Chart palettes (computationally validated — see DESIGN_PLAN.md section 13) -- *
    * Fixed assignment order, never cycled. Brand green and brand orange are
@@ -270,7 +270,7 @@
   --surface: #FFFFFF;
   --text: #12261A;
   --text-muted: #56655C;
-  --primary: #00713A;
+  --primary: #126046;
   --accent: #EE7623;
   --border: #E3E9E5;
   background: #FFFFFF;

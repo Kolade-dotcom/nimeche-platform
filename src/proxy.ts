@@ -24,6 +24,6 @@ export const config = {
      * Everything except the auth endpoints, static assets and image files. The
      * session has to be checked on real page requests, not on every logo fetch.
      */
-    "/((?!api/auth|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico)$).*)",
+    "/((?!api/auth|sw\\.js$|offline\\.html$|pwa/member\\.webmanifest$|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico)$).*)",
   ],
 };

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { MobileDestinations } from "@/components/mobile-destinations";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDownIcon, LayoutDashboardIcon, MenuIcon, UserRoundIcon, XIcon } from "lucide-react";
@@ -22,7 +23,7 @@ const LINKS = [
   { href: "/gallery", label: "Gallery" },
   { href: "/projects", label: "Projects" },
   { href: "/opportunities", label: "Opportunities" },
-  { href: "/news", label: "News" },
+  { href: "/verify", label: "Verify certificate" },
 ];
 
 export function SiteHeaderClient({
@@ -37,13 +38,14 @@ export function SiteHeaderClient({
   const close = () => setOpen(false);
 
   return (
+    <>
     <header className="border-border bg-surface sticky top-0 z-30 border-b">
-      <div className="mx-auto flex min-h-[70px] w-full max-w-[1180px] items-center gap-6 px-4 sm:px-7">
+      <div className="mx-auto flex min-h-[70px] w-full max-w-[1180px] items-center gap-2 px-3 sm:gap-6 sm:px-7">
         <Link href="/" aria-label="NiMechE-SF, Tech-U — home">
           <BrandLockup />
         </Link>
 
-        <nav className="ml-auto hidden items-center gap-6 lg:flex">
+        <nav className="ml-auto hidden items-center gap-6 xl:flex">
           {LINKS.map((link) => (
             <Link
               key={link.href}
@@ -81,8 +83,8 @@ export function SiteHeaderClient({
               </DropdownMenuContent>
             </DropdownMenu>
           ) : signedIn ? (
-            <Button size="sm" asChild>
-              <Link href="/me">Membership dashboard</Link>
+            <Button size="sm" asChild className="hidden sm:inline-flex">
+              <Link href="/me">My dashboard</Link>
             </Button>
           ) : (
             <>
@@ -100,7 +102,7 @@ export function SiteHeaderClient({
             aria-expanded={open}
             aria-controls="site-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="border-border flex size-11 items-center justify-center rounded-md border lg:hidden"
+            className="border-border flex size-11 items-center justify-center rounded-md border xl:hidden"
           >
             {open ? <XIcon className="size-5" /> : <MenuIcon className="size-5" />}
           </button>
@@ -110,7 +112,7 @@ export function SiteHeaderClient({
       {open ? (
         <nav
           id="site-menu"
-          className="border-border bg-surface border-t px-4 pb-4 sm:px-7 lg:hidden"
+          className="border-border bg-surface border-t px-4 pb-4 sm:px-7 xl:hidden"
         >
           <ul className="flex flex-col">
             {LINKS.map((link) => (
@@ -159,5 +161,7 @@ export function SiteHeaderClient({
         </nav>
       ) : null}
     </header>
+    <MobileDestinations signedIn={signedIn} />
+    </>
   );
 }

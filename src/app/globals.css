@@ -163,175 +163,6 @@
   }
 }
 
-/* --------------------------------------------------------------------------
-   Motion. One quiet language used everywhere, driven entirely by the token
-   durations (--dur-fast/base/slow) and easing (--ease) so it inherits the
-   reduced-motion override in tokens.css automatically. The goal is a site
-   that feels alive without ever getting in the way: content arrives rather
-   than pops, hover states answer the cursor, buttons acknowledge a press.
-
-   Page arrival: the direct children of <main> rise a few pixels and fade in,
-   each 40ms behind the last, so a page assembles instead of appearing.
-   -------------------------------------------------------------------------- */
-@keyframes page-enter {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-main > * {
-  animation: page-enter var(--dur-slow) var(--ease) both;
-}
-main > *:nth-child(2) {
-  animation-delay: 40ms;
-}
-main > *:nth-child(3) {
-  animation-delay: 80ms;
-}
-main > *:nth-child(4) {
-  animation-delay: 120ms;
-}
-main > *:nth-child(n + 5) {
-  animation-delay: 160ms;
-}
-
-/* Cards answer a cursor with a small lift. Only where hover actually exists. */
-@media (hover: hover) {
-  .card-interactive,
-  [data-slot="card"] {
-    transition:
-      box-shadow var(--dur-base) var(--ease),
-      border-color var(--dur-base) var(--ease),
-      transform var(--dur-base) var(--ease);
-  }
-  .card-interactive:hover,
-  [data-slot="card"]:hover {
-    box-shadow: var(--e2);
-    border-color: var(--border-strong);
-    transform: translateY(-2px);
-  }
-
-  [data-slot="button"]:hover:not(:disabled) {
-    transform: translateY(-1px);
-    box-shadow: var(--e2);
-  }
-}
-
-/* Content lower on the page reveals as it enters view. The observer adds
-   these classes only after hydration, keeping server-rendered content visible
-   when JavaScript is unavailable. */
-.scroll-reveal {
-  opacity: 0;
-  transform: translate3d(0, 18px, 0) scale(0.99);
-  transition:
-    opacity 520ms var(--ease),
-    transform 520ms var(--ease);
-  transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
-}
-.scroll-reveal.is-revealed {
-  opacity: 1;
-  transform: none;
-  will-change: auto;
-}
-@media (hover: hover) {
-  .scroll-reveal.is-revealed[data-slot="card"]:hover {
-    transform: translateY(-2px);
-  }
-}
-
-@keyframes menu-enter {
-  from { opacity: 0; transform: translateY(-7px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-#site-menu {
-  animation: menu-enter var(--dur-base) var(--ease) both;
-  transform-origin: top;
-}
-
-@keyframes certificate-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
-}
-.certificate-art {
-  animation: certificate-float 6s var(--ease) infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .scroll-reveal,
-  .scroll-reveal.is-revealed {
-    opacity: 1;
-    transform: none;
-    transition: none;
-    will-change: auto;
-  }
-  #site-menu,
-  .certificate-art {
-    animation: none;
-  }
-}
-
-/* Buttons acknowledge a press, everywhere, cheaply. */
-button:not(:disabled),
-[role="button"]:not(:disabled) {
-  transition:
-    transform var(--dur-fast) var(--ease),
-    background-color var(--dur-fast) var(--ease),
-    color var(--dur-fast) var(--ease),
-    border-color var(--dur-fast) var(--ease);
-}
-button:not(:disabled):active,
-[role="button"]:not(:disabled):active {
-  transform: scale(0.98);
-}
-
-/* Text inputs settle their border colour rather than snapping it. */
-input,
-textarea,
-select {
-  transition: border-color var(--dur-fast) var(--ease);
-}
-
-input[data-slot="input"]:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--focus-ring) 22%, transparent);
-}
-
-/* The password wrapper owns the focus ring; suppress the global input outline
-   so it does not draw a second ring inside the same field. */
-.password-field input:focus-visible {
-  outline: none;
-  outline-offset: 0;
-}
-
-/* The join flow gets a short, staggered entrance so the form feels guided. */
-@keyframes field-enter {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.join-field {
-  animation: field-enter var(--dur-slow) var(--ease) both;
-}
-.join-form > .join-field:nth-child(1) { animation-delay: 40ms; }
-.join-form > .join-field:nth-child(2) { animation-delay: 80ms; }
-.join-form > .join-field:nth-child(3) { animation-delay: 120ms; }
-.join-form > .join-field:nth-child(4) { animation-delay: 160ms; }
-.join-form > .join-field:nth-child(5) { animation-delay: 200ms; }
-.join-form > .join-field:nth-child(6) { animation-delay: 240ms; }
-
 /* Links in prose underline on hover with a draw-on feel. */
 .prose-links a {
   text-decoration-line: underline;
@@ -382,4 +213,37 @@ select:focus-visible {
     letter-spacing: 0.09em;
     text-transform: uppercase;
   }
+}
+
+h1, h2 { letter-spacing: -.035em; text-wrap: balance; }
+.home-hero h1 { font-size: clamp(2.25rem, 5vw, 4.5rem); line-height: 1.03; }
+.home-hero { border-bottom: 1px solid var(--border); }
+.home-hero > div > div:first-child { border-inline-start: 4px solid var(--accent); padding-inline-start: clamp(1rem, 3vw, 2.5rem); }
+header.sticky { padding-top: env(safe-area-inset-top); }
+html { scroll-padding-block: 5rem; }
+[data-slot="button"]:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+[data-slot="dialog-content"] { max-height: 85dvh; overflow-y: auto; }
+nav.fixed a[aria-current="page"] { box-shadow: inset 0 3px var(--primary); background: var(--primary-subtle); }
+@media (max-width: 767px) {
+  [data-slot="button"], [data-slot="input"], [data-slot="select-trigger"] { min-height: 44px; }
+  input:not([type="checkbox"],[type="radio"]), select, textarea { font-size: 16px; max-width: 100%; }
+  [data-slot="dialog-content"] { top: auto; bottom: 0; translate: -50% 0; max-width: 100%; border-radius: var(--r-xl) var(--r-xl) 0 0; padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
+  table[data-stacked="true"], table[data-stacked="true"] tbody { display: block; width: 100%; }
+  table[data-stacked="true"] td { white-space: normal; overflow-wrap: anywhere; }
+  #site-menu, #member-menu, #admin-menu { max-height: calc(100dvh - 9rem); overflow-y: auto; }
+  [data-slot="dialog-content"] > button:last-child { min-width: 44px; min-height: 44px; right: .5rem; top: .5rem; display: grid; place-items: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+.skip-link { position: fixed; z-index: 100; top: .5rem; left: .5rem; translate: 0 -180%; padding: .75rem 1rem; border-radius: var(--r-md); background: var(--surface); color: var(--primary-text); }
+.skip-link:focus { translate: 0; }
+@media (max-width: 767px) {
+  [data-slot="dropdown-menu-item"], [data-slot="select-item"] { min-height: 44px; }
+  [data-stacked="true"] tbody tr { background: var(--surface); }
+  [data-stacked="true"] td:first-child { font-weight: 650; padding-block: 14px; }
+  [data-stacked="true"] td:first-child::before { font-weight: 500; }
+  [data-slot="card"] { min-width: 0; }
+  main :is(h1,h2,h3,p,dd) { overflow-wrap: anywhere; }
 }

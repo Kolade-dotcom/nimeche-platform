@@ -13,7 +13,7 @@ export function PageIntro({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div className="border-border mb-6 border-b pb-5 flex flex-wrap items-end justify-between gap-4">
       <div className="flex min-w-0 flex-col gap-2">
         <h1 className="font-heading text-2xl font-bold sm:text-3xl">{title}</h1>
         {lede ? <p className="text-muted-foreground max-w-[66ch]">{lede}</p> : null}
@@ -26,7 +26,7 @@ export function PageIntro({
 /** A number and what it counts. Tabular figures so a row of them lines up. */
 export function StatTile({ value, label }: { value: number | string; label: string }) {
   return (
-    <div className="border-border bg-card rounded-lg border px-4 py-3.5">
+    <div className="min-w-0 px-4 py-4">
       <div className="font-heading text-2xl leading-none font-bold tabular-nums">
         {value}
       </div>
@@ -36,7 +36,7 @@ export function StatTile({ value, label }: { value: number | string; label: stri
 }
 
 export function StatRow({ children }: { children: React.ReactNode }) {
-  return <div className="mb-7 grid grid-cols-2 gap-3 sm:grid-cols-4">{children}</div>;
+  return <div className="bg-primary-subtle text-primary-text mb-7 grid grid-cols-2 rounded-lg sm:grid-cols-4">{children}</div>;
 }
 
 const LEVELS = ["INTRODUCED", "PRACTISING", "COMPETENT", "VERIFIED"] as const;

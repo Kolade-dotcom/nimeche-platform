@@ -8,14 +8,14 @@ import { JoinForm } from "./join-form";
 export const metadata: Metadata = {
   title: "Create your account",
   description:
-    "Join NiMechE-SF at Tech-U. Five fields, and an executive reviews new members within 48 hours.",
+    "Join NiMechE-SF at Tech-U. An executive reviews new members within 48 hours.",
 };
 
 export default function JoinPage() {
   return (
     <AuthShell
       title="Join NiMechE-SF"
-      lede="Five fields and you are in. We do not ask which school you attend, because a Tech-U address already answers that."
+      lede="Apply with your Tech-U email and matric number. The branch reviews your application."
       points={[
         "One password, no confirm box, no rules to decode",
         "An executive reviews new members within 48 hours",

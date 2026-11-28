@@ -1,24 +1,15 @@
-import type { Metadata } from "next";
-import { Inter, Sora } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 
 import { Providers } from "@/components/providers";
-import { ScrollMotion } from "@/components/scroll-motion";
 import { Toaster } from "@/components/ui/sonner";
 
 import "./globals.css";
 
-const sora = Sora({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  variable: "--font-sora",
-  display: "swap",
-});
+const sora = localFont({ src: "./fonts/sora-latin.woff2", variable: "--font-sora", weight: "100 800", display: "swap" });
+const inter = localFont({ src: "./fonts/inter-latin.woff2", variable: "--font-inter", weight: "100 900", display: "swap" });
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
+export const viewport: Viewport = { themeColor: "#103c31", viewportFit: "cover", interactiveWidget: "resizes-content" };
 
 export const metadata: Metadata = {
   title: {
@@ -37,9 +28,9 @@ export default function RootLayout({
     // which the server render cannot know about.
     <html lang="en" suppressHydrationWarning>
       <body className={`${sora.variable} ${inter.variable}`}>
+        <a className="skip-link" href="#main-content">Skip to content</a>
         <Providers>
           {children}
-          <ScrollMotion />
           <Toaster position="top-center" />
         </Providers>
       </body>

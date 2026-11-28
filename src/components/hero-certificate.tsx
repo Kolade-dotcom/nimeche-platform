@@ -1,127 +1,58 @@
-/**
- * The hero illustration: a certificate with a verification code on it.
- *
- * It replaced a mock dashboard full of invented activity counts, which sold
- * nothing to a visitor who is not a member yet. The holder's name and
- * programme are abstract rules rather than invented text, so the picture can
- * never read as a real person's certificate, and everything is painted through
- * the design tokens so it themes with the page instead of needing a dark copy.
- */
+import Image from "next/image";
+
+import president from "./certificate-assets/president.png";
+import secretary from "./certificate-assets/general-secretary.png";
+
+const officers = [
+  { name: "Akolade Salako O.", role: "President", signature: president },
+  { name: "Adeleke Faaizah A.", role: "General Secretary", signature: secretary },
+];
+
 export function HeroCertificate() {
   return (
-    <div className="bg-primary-subtle flex aspect-[4/3] w-full items-center justify-center rounded-2xl p-6">
-      <svg
-        viewBox="0 0 420 320"
-        className="certificate-art h-full w-full"
-        role="img"
-          aria-label="Illustration of a certificate. It contains no valid member code."
-      >
-        <rect
-          x="70"
-          y="52"
-          width="270"
-          height="180"
-          rx="12"
-          fill="var(--surface)"
-          opacity=".55"
-          transform="rotate(-5 205 142)"
+    <div className="bg-primary-subtle rounded-2xl p-3 sm:p-5">
+      <figure className="shadow-e2 relative isolate m-0 overflow-hidden rounded-lg border border-[#d3dbcf] border-t-4 border-t-[#215440] bg-[#fffefa] px-4 py-5 text-[#183b30] sm:px-7 sm:py-7">
+        <Image
+          aria-hidden
+          alt=""
+          src="/nimeche-logo.svg"
+          width={194}
+          height={169}
+          className="pointer-events-none absolute top-1/4 -right-12 -z-10 w-40 opacity-[0.065] grayscale sm:w-48"
         />
-        <rect
-          x="62"
-          y="68"
-          width="286"
-          height="190"
-          rx="12"
-          fill="var(--surface)"
-          stroke="var(--border)"
-          strokeWidth="1.5"
-        />
-        <rect x="62" y="68" width="7" height="190" rx="3.5" fill="var(--accent)" />
-        <circle
-          cx="92"
-          cy="92"
-          r="9"
-          fill="none"
-          stroke="var(--primary)"
-          strokeWidth="2"
-        />
-        <circle cx="92" cy="92" r="3" fill="var(--primary)" />
-        <text
-          x="110"
-          y="97"
-          fontFamily="var(--font-body)"
-          fontSize="10.5"
-          fontWeight="600"
-          letterSpacing="1.3"
-          fill="var(--primary-text)"
-        >
-          CERTIFICATE OF COMPLETION
-        </text>
-        <rect
-          x="92"
-          y="122"
-          width="150"
-          height="10"
-          rx="5"
-          fill="var(--text)"
-          opacity=".82"
-        />
-        <rect
-          x="92"
-          y="146"
-          width="196"
-          height="8"
-          rx="4"
-          fill="var(--primary)"
-          opacity=".62"
-        />
-        <rect
-          x="92"
-          y="166"
-          width="120"
-          height="8"
-          rx="4"
-          fill="var(--text)"
-          opacity=".22"
-        />
-        <rect
-          x="92"
-          y="206"
-          width="66"
-          height="5"
-          rx="2.5"
-          fill="var(--text)"
-          opacity=".2"
-        />
-        <rect
-          x="176"
-          y="206"
-          width="66"
-          height="5"
-          rx="2.5"
-          fill="var(--text)"
-          opacity=".2"
-        />
-        <text
-          x="252"
-          y="212"
-          fontFamily="var(--font-mono)"
-          fontSize="11"
-          letterSpacing="1"
-          fill="var(--text-muted)"
-        >
-          SAMPLE ONLY
-        </text>
-        <circle cx="326" cy="90" r="23" fill="var(--primary)" />
-        <path
-          d="M315 90.5l7.5 7.5L338 82"
-          fill="none"
-          stroke="var(--on-primary)"
-          strokeWidth="3.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
+        <figcaption className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5">
+            <Image src="/nimeche-logo.svg" width={40} height={35} alt="" />
+            <div>
+              <p className="font-heading text-sm font-bold">NiMechE Student Forum</p>
+              <p className="text-xs text-[#52665c]">AATU Chapter · Ibadan</p>
+            </div>
+          </div>
+          <span className="rounded-full border border-[#ced9cf] px-2 py-1 text-[11px] font-medium text-[#476455]">
+            Sample
+          </span>
+        </figcaption>
+        <div className="my-7 border-l-2 border-[#d38537] pl-3.5 sm:my-9">
+          <p className="text-xs font-semibold tracking-wide">Certificate of completion</p>
+          <p className="mt-2 font-serif text-[clamp(1.8rem,3.1vw,2.75rem)] leading-[1.05] tracking-tight">
+            Computer-aided design
+          </p>
+          <p className="mt-3 max-w-[32ch] text-sm leading-relaxed text-[#52665c]">
+            Awarded for completing the chapter’s CAD workshop.
+          </p>
+        </div>
+        <dl className="grid grid-cols-2 gap-4">
+          {officers.map(({ name, role, signature }) => (
+            <div key={role}>
+              <dt className="text-xs text-[#52665c]">
+                <Image src={signature} unoptimized alt="" className="mb-1 h-10 w-full object-contain object-left" />
+                <span className="block border-t border-[#aabaa9] pt-2">{role}</span>
+              </dt>
+              <dd className="mt-0.5 text-sm font-semibold">{name}</dd>
+            </div>
+          ))}
+        </dl>
+      </figure>
     </div>
   );
 }

@@ -26,7 +26,7 @@ const COLUMNS = [
     heading: "Employers",
     links: [
       { href: "/verify", label: "Verify a certificate" },
-      { href: "/partner", label: "Partner with us" },
+      { href: "/about#contact", label: "Partner with us" },
       { href: "/opportunities/submit", label: "Post an opportunity" },
     ],
   },
@@ -34,7 +34,7 @@ const COLUMNS = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-border bg-surface mt-2 border-t py-10 pb-12">
+    <footer className="border-border bg-surface mt-2 border-t py-10 pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-12">
       <div className="mx-auto grid w-full max-w-[1180px] gap-8 px-4 sm:grid-cols-2 sm:px-7 lg:grid-cols-[1.6fr_repeat(3,1fr)]">
         <div className="flex flex-col gap-3">
           <BrandLockup />

@@ -83,6 +83,8 @@ possible, and dev plan §9.5 gates them in CI.
 | Testing     | **Vitest** (unit), **Playwright** (E2E, desktop + mobile)   |                                                                                                                                                 |
 | Hosting     | **Vercel** (app) + **Neon** (data)                          | Zero-ops deploys, preview per pull request, free tier on both                                                                                   |
 
+> **Next.js version floor:** keep Next.js at **16.4.3 or newer** (currently pinned to 16.4.6). Earlier 16.3.x releases fail Turbopack builds when Google Fonts intermittently returns extensionless `/l/font?kit=…` URLs — the failure appears as `Can't resolve '@vercel/turbopack-next/internal/font/google/font'` ([vercel/next.js#99114](https://github.com/vercel/next.js/issues/99114)). The fix was backported in 16.4.3.
+
 **Authentication is email and password, and the email is the Tech-U address.** Join also collects a
 matric number in the school's standard format; an executive verifies it during approval. The email
 domain identifies the institution, and the matric number ties the account to the student's school

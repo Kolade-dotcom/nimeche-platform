@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export default async function TechAdminPage() {
   await requireTechAdmin();
   return (
-    <main className="mx-auto max-w-4xl space-y-6 p-6 sm:p-10">
+    <div className="space-y-6">
       <div>
         <p className="text-muted-foreground text-sm font-medium">TECH TEAM</p>
         <h1 className="font-heading mt-1 text-3xl font-bold">Admin dashboard</h1>
@@ -20,6 +20,6 @@ export default async function TechAdminPage() {
           <Link className="font-semibold text-primary-text underline" href="/admin/settings">Open settings</Link>
         </CardContent>
       </Card>
-    </main>
+    </div>
   );
 }

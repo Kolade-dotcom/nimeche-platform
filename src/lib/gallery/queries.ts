@@ -37,10 +37,11 @@ export type AlbumMediaItem = {
 };
 
 /** All published albums, newest first. */
-export const getPublishedAlbums = cache(async function getPublishedAlbums(): Promise<
+export const getPublishedAlbums = cache(async function getPublishedAlbums(take?: number): Promise<
   PublicAlbum[]
 > {
   const rows = await db.album.findMany({
+    take,
     where: { publishedAt: { not: null } },
     orderBy: { publishedAt: "desc" },
     select: {

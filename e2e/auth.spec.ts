@@ -4,7 +4,7 @@ test.describe("the public homepage", () => {
   test("renders for a signed-out visitor, with a way in", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      "still count after you graduate"
+      "Build your engineering record"
     );
     await expect(page.getByRole("link", { name: "Join NiMechE-SF" })).toBeVisible();
   });

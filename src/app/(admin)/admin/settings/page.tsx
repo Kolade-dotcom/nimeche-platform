@@ -16,8 +16,7 @@ export default async function SettingsPage() {
       <div>
         <h1 className="font-heading text-2xl font-bold">Settings</h1>
         <p className="text-muted-foreground mt-1 text-sm">
-          Environment-level configuration. These are read-only in Phase 1 — update them
-          in your .env.local file and redeploy.
+          Review the deployment and email settings for this branch.
         </p>
       </div>
 
@@ -25,7 +24,7 @@ export default async function SettingsPage() {
         <CardHeader>
           <CardTitle>Environment</CardTitle>
         </CardHeader>
-        <CardContent className="space-y-3 text-sm">
+        <CardContent><dl className="divide-border divide-y text-sm">
           <Row label="NODE_ENV" value={nodeEnv} />
           <Row label="Site URL" value={siteUrl} />
           <Row label="Email from" value={emailFrom} />
@@ -35,7 +34,7 @@ export default async function SettingsPage() {
               hasResendKey ? "Active (RESEND_API_KEY set)" : "Disabled — printing to console"
             }
           />
-        </CardContent>
+        </dl></CardContent>
       </Card>
 
       <Card>
@@ -63,9 +62,9 @@ export default async function SettingsPage() {
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex flex-wrap items-start justify-between gap-4">
+    <div className="grid gap-1 py-3 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-4">
       <dt className="text-muted-foreground shrink-0">{label}</dt>
-      <dd className="font-mono font-medium break-all text-right">{value}</dd>
+      <dd className="font-mono font-medium break-words sm:text-right">{value}</dd>
     </div>
   );
 }

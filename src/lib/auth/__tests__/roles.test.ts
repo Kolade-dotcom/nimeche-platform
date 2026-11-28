@@ -13,7 +13,7 @@ vi.mock("@/lib/db", () => ({
       deleteMany: vi.fn(),
     },
     role: {
-      findUniqueOrThrow: vi.fn(),
+      upsert: vi.fn(),
       findUnique: vi.fn(),
     },
   },
@@ -73,7 +73,7 @@ describe("getMemberRoles through requireRole", () => {
 
 describe("grantRole", () => {
   it("upserts the role and writes an audit entry", async () => {
-    vi.mocked(db.role.findUniqueOrThrow).mockResolvedValue({
+    vi.mocked(db.role.upsert).mockResolvedValue({
       id: "r-exec",
       key: "EXECUTIVE",
     } as never);

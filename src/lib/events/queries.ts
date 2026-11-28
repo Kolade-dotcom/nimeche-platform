@@ -42,6 +42,15 @@ const publicEventSelect = {
   summary: true,
 } as const;
 
+export function getUpcomingPublicEvents(take: number) {
+  return db.event.findMany({
+    where: { status: "PUBLISHED", startsAt: { gte: new Date() } },
+    orderBy: { startsAt: "asc" },
+    select: publicEventSelect,
+    take,
+  });
+}
+
 /** All published events split into upcoming and past. */
 export const getPublicEventList = cache(async function getPublicEventList(): Promise<PublicEventList> {
   const now = new Date();

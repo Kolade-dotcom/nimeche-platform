@@ -6,6 +6,9 @@ import { requireMember } from "@/lib/member/session";
 export const metadata: Metadata = {
   // Nothing under /me is public, so nothing under it should be indexable -
   // including by a crawler that somehow gets a session.
+  manifest: "/pwa/member.webmanifest",
+  appleWebApp: { capable: true, title: "NiMechE Members" },
+  icons: { apple: "/icons/apple-touch-icon.png" },
   robots: { index: false, follow: false },
 };
 

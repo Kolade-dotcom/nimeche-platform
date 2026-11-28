@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { MobileDestinations } from "@/components/mobile-destinations";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LogOutIcon, MenuIcon, XIcon } from "lucide-react";
@@ -126,9 +127,10 @@ export function AdminShell({
           </nav>
         )}
 
-        <main className="mx-auto w-full max-w-[1120px] flex-1 px-4 pt-6 pb-10 sm:px-6 lg:px-8">
+        <main id="main-content" className="mx-auto w-full max-w-[1120px] flex-1 px-4 pt-6 pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-10 sm:px-6 lg:px-8">
           {children}
         </main>
+        <MobileDestinations executive />
       </div>
     </div>
   );

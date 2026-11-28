@@ -28,6 +28,7 @@ export function SegmentedField({
   return (
     <RadioGroupPrimitive.Root
       name={name}
+      aria-label={name}
       defaultValue={defaultValue}
       aria-invalid={invalid || undefined}
       className={cn("flex flex-wrap gap-2.5", className)}

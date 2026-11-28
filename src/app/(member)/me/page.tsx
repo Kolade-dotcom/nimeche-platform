@@ -49,11 +49,11 @@ export default async function DashboardPage() {
 
   return (
     <>
-      <div className="mb-6 flex flex-col gap-2">
+      <div className="bg-band mb-6 flex flex-col gap-2 rounded-xl border-l-4 border-brand-accent px-5 py-6 text-white sm:px-8 sm:py-8">
         <h1 className="font-heading text-2xl font-bold sm:text-3xl">
           {greeting()}, {firstName(member.fullName)}
         </h1>
-        <p className="text-muted-foreground">
+        <p className="text-white/90">
           {summarise(totals.upcoming, outstanding.length)}
         </p>
       </div>

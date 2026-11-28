@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { db } from "@/lib/db";
 import { longDate } from "@/lib/format";
 
@@ -32,9 +32,9 @@ export default async function AdminProjectsPage() {
         </p>
       </header>
 
-      <Card>
-        <CardHeader><CardTitle>Start a project record</CardTitle></CardHeader>
-        <CardContent>
+      <details className="border-border bg-surface rounded-lg border">
+        <summary className="text-primary-text cursor-pointer px-5 py-4 font-semibold">Start a project record</summary>
+        <div className="border-border border-t p-5">
           <form action={createProjectAction} className="grid gap-4 sm:grid-cols-2">
             <label className="flex flex-col gap-2 text-sm font-medium">
               Project name
@@ -48,16 +48,16 @@ export default async function AdminProjectsPage() {
               <Button type="submit">Create project</Button>
             </div>
           </form>
-        </CardContent>
-      </Card>
+        </div>
+      </details>
 
       <section aria-labelledby="project-list-title" className="space-y-3">
         <h2 id="project-list-title" className="font-heading text-lg font-bold">Project records</h2>
         {projects.length ? projects.map((project) => (
           <Link key={project.id} href={`/exco/projects/${project.id}`} className="block rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]">
-            <Card interactive className="flex-row items-center justify-between gap-4 px-5 py-4">
+            <Card interactive className="flex-col items-start sm:flex-row sm:items-center sm:justify-between gap-4 px-5 py-4">
               <div className="min-w-0">
-                <h3 className="truncate font-semibold">{project.title}</h3>
+                <h3 className="break-words font-semibold">{project.title}</h3>
                 <p className="text-muted-foreground mt-1 text-sm">
                   {project._count.members} members · {project._count.milestones} milestones · created {longDate(project.createdAt)}
                 </p>
