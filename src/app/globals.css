@@ -247,3 +247,18 @@ nav.fixed a[aria-current="page"] { box-shadow: inset 0 3px var(--primary); backg
   [data-slot="card"] { min-width: 0; }
   main :is(h1,h2,h3,p,dd) { overflow-wrap: anywhere; }
 }
+
+.certificate-stack { padding: 1rem; min-width: 0; }
+.certificate-face { z-index: 1; margin-inline-end: .8rem; transform: rotate(-1deg); transform-origin: bottom left; }
+.certificate-record { position: relative; margin: -1.2rem 0 0 .9rem; padding-top: 1.35rem; transform: rotate(1deg); transform-origin: top left; }
+.certificate-fold { display: grid; grid-template-rows: 0fr; }
+.certificate-stack[data-expanded="true"] .certificate-face,
+.certificate-stack[data-expanded="true"] .certificate-record { transform: rotate(0); }
+.certificate-stack[data-expanded="true"] .certificate-record { margin-top: .5rem; padding-top: 0; }
+.certificate-stack[data-expanded="true"] .certificate-fold { grid-template-rows: 1fr; }
+.certificate-stack[data-expanded="true"] .certificate-chevron { transform: rotate(180deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .certificate-face, .certificate-chevron { transition: transform 220ms ease-out; }
+  .certificate-record { transition: margin-top 220ms ease-out, padding-top 220ms ease-out, transform 220ms ease-out; }
+  .certificate-fold { transition: grid-template-rows 220ms ease-out; }
+}

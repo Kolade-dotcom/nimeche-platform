@@ -1,3 +1,4 @@
+import { CertificateCard } from "@/components/certificate-card";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DownloadIcon, PenLineIcon, TriangleAlertIcon } from "lucide-react";
@@ -52,39 +53,23 @@ export default async function MemberCertificatesPage() {
 
       <div className="mb-7 grid gap-4 lg:grid-cols-2">
         {credentials.map((credential) => (
-          <Card key={credential.id} className="gap-0 overflow-hidden p-0">
-            <div className="bg-primary-subtle flex flex-col gap-2 px-5 py-5">
-              <span className="text-primary-text text-[11px] font-semibold tracking-[0.09em] uppercase">
-                Certificate of completion
-              </span>
-              <h2 className="font-heading text-lg font-bold">{credential.title}</h2>
-              <p className="text-muted-foreground text-[13px]">
-                Issued {longDate(credential.issuedAt)} ·{" "}
-                {plural(credential.sessions, "session")}, {credential.contactHours}{" "}
-                contact hours
-              </p>
-            </div>
-            <div className="flex flex-col gap-3.5 px-5 py-4">
-              <div className="flex flex-wrap gap-2">
-                {credential.skills.map((skill) => (
-                  <Badge key={skill} variant="primary">
-                    {skill}
-                  </Badge>
-                ))}
-              </div>
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <Code>{credential.code}</Code>
-                <div className="flex gap-2">
-                  <Button variant="outline" size="sm" asChild>
-                    <Link href={`/api/certificates/${credential.id}/pdf`}>
-                      <DownloadIcon /> PDF
-                    </Link>
-                  </Button>
-                  <ShareButton verifyPath={`/verify/${encodeURIComponent(credential.code)}`} />
-                </div>
-              </div>
-            </div>
-          </Card>
+          <CertificateCard
+            key={credential.id}
+            title={credential.title}
+            code={credential.code}
+            recipient={member.fullName}
+            details={<>
+              <div><dt className="text-xs text-[#c1ddcd]">Issued</dt><dd>{longDate(credential.issuedAt)}</dd></div>
+              <div><dt className="text-xs text-[#c1ddcd]">Programme</dt><dd>{plural(credential.sessions, "session")} · {plural(credential.contactHours, "contact hour")}</dd></div>
+              {credential.skills.length > 0 && <div><dt className="text-xs text-[#c1ddcd]">Skills</dt><dd>{credential.skills.join(", ")}</dd></div>}
+            </>}
+            actions={<div className="text-foreground flex flex-wrap gap-2">
+              <Button variant="outline" size="sm" asChild>
+                <Link href={`/api/certificates/${credential.id}/pdf`}><DownloadIcon /> PDF</Link>
+              </Button>
+              <ShareButton verifyPath={`/verify/${encodeURIComponent(credential.code)}`} />
+            </div>}
+          />
         ))}
       </div>
 

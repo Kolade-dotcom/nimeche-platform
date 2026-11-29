@@ -28,3 +28,14 @@ it("hides installation in standalone mode", () => {
   render(<MemberAppStatus />);
   expect(screen.queryByRole("button", { name: /Install/ })).toBeNull();
 });
+
+it("keeps the dashboard reminder dismissed after reopening the page", () => {
+  vi.stubGlobal("matchMedia", () => ({ matches: false }));
+  const view = render(<MemberAppStatus />);
+  fireEvent.click(screen.getByRole("button", { name: "Dismiss install reminder" }));
+  expect(screen.queryByText("Install to phone")).toBeNull();
+  view.unmount();
+  render(<MemberAppStatus />);
+  expect(screen.queryByText("Install to phone")).toBeNull();
+  localStorage.removeItem("nimeche-member-install-dismissed");
+});

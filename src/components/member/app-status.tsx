@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Smartphone } from "lucide-react";
+import { Smartphone, X } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -11,12 +11,15 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 
+const dismissalKey = "nimeche-member-install-dismissed";
+
 interface InstallEvent extends Event {
   prompt(): Promise<void>;
 }
 
 export function MemberAppStatus() {
   const path = usePathname();
+  const [dismissed, setDismissed] = useState(false);
   const [offline, setOffline] = useState(false);
   const [install, setInstall] = useState<InstallEvent>();
   const [inBrowser, setInBrowser] = useState(false);
@@ -47,6 +50,7 @@ export function MemberAppStatus() {
       matchMedia("(display-mode: standalone)").matches ||
       (navigator as Navigator & { standalone?: boolean }).standalone;
     const detectIos = () => {
+      try { setDismissed(localStorage.getItem(dismissalKey) === "1"); } catch { /* Storage may be unavailable. */ }
       setInBrowser(!standalone);
       setIos(
         !standalone &&
@@ -82,7 +86,7 @@ export function MemberAppStatus() {
     return () => ac.abort();
   }, []);
 
-  const showInstall = inBrowser && (path === "/me" || path === "/me/settings");
+  const showInstall = inBrowser && ((path === "/me" && !dismissed) || path === "/me/settings");
   if (!offline && !waiting && !showInstall) return null;
   return (
     <section
@@ -113,7 +117,17 @@ export function MemberAppStatus() {
         </div>
       )}
       {showInstall && (
-        <div className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-2">
+        <div className={`relative mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-2 ${path === "/me" ? "pr-12" : ""}`}>
+          {path === "/me" && (
+            <button type="button" aria-label="Dismiss install reminder"
+              className="hover:bg-surface absolute top-0 right-0 grid size-11 place-items-center rounded-md"
+              onClick={() => {
+                setDismissed(true);
+                try { localStorage.setItem(dismissalKey, "1"); } catch { /* Keep dismissal in memory. */ }
+              }}>
+              <X size={18} aria-hidden />
+            </button>
+          )}
           <p className="font-medium">Open your member dashboard from your home screen.</p>
           <Button
             variant="outline"

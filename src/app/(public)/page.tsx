@@ -10,7 +10,7 @@ import {
   SparklesIcon,
 } from "lucide-react";
 
-import { HeroCertificate } from "@/components/hero-certificate";
+import { CertificateCard } from "@/components/certificate-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -101,7 +101,9 @@ export default async function HomePage() {
             </p>
           </div>
 
-          <HeroCertificate />
+          <CertificateCard title="Computer-aided design" code="NM-7K4Q-2X9B"
+            details={<div><dt className="text-xs text-[#c1ddcd]">Awarded for</dt><dd>Completing the chapter’s CAD workshop</dd></div>}
+          />
         </div>
       </section>
 
