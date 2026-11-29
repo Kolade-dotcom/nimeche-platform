@@ -1,3 +1,6 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+
 import { siteUrl } from "@/lib/env";
 
 /**
@@ -8,7 +11,7 @@ import { siteUrl } from "@/lib/env";
  * flow is therefore testable before anyone has signed up for Resend, which is
  * the difference between a volunteer trying it on a Saturday and giving up.
  */
-type Message = { to: string; subject: string; text: string };
+type Message = { to: string; subject: string; text: string; html?: string };
 
 async function deliver(message: Message): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY;
@@ -42,6 +45,12 @@ async function deliver(message: Message): Promise<void> {
       to: message.to,
       subject: message.subject,
       text: message.text,
+      html: message.html,
+      attachments: message.html ? [{
+        filename: "nimeche.png",
+        content_id: "chapter-logo",
+        content: await readFile(path.join(process.cwd(), "public/icons/app-192.png"), "base64"),
+      }] : undefined,
     }),
   });
 
@@ -116,11 +125,33 @@ export function sendCertificateIssuedEmail(
   });
 }
 
+function escapeHtml(value: string) {
+  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+}
+
 export function sendPasswordResetEmail(to: string, name: string, token: string) {
   const link = siteUrl(`/reset-password?token=${encodeURIComponent(token)}`);
   return deliver({
     to,
     subject: "Set a new NiMechE-SF password",
+    html: `<!doctype html>
+<html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1"></head>
+<body style="margin:0;background:#f5f5ef;color:#193b30;font:16px/1.55 Arial,sans-serif">
+  <div style="max-width:520px;margin:24px auto;background:#fff;border-top:5px solid #175b45;padding:24px">
+    <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+      <td><img src="cid:chapter-logo" alt="" width="52" height="52" style="display:block"></td>
+      <td style="padding-left:12px"><strong>NiMechE Student Forum</strong><br>AATU Chapter · Ibadan</td>
+    </tr></table>
+    <h1 style="font: bold 30px/1.2 Georgia,serif;margin:32px 0 20px">Reset your password</h1>
+    <p>Hello ${escapeHtml(name)},</p>
+    <p>You requested a new password for your member account. This link works once and expires in 60 minutes.</p>
+    <p style="margin:24px 0"><a href="${escapeHtml(link)}" style="display:inline-block;background:#175b45;color:white;border:12px solid #175b45;border-radius:6px;font-weight:bold;text-decoration:none">Reset my password</a></p>
+    <p>If you didn’t request this, you can ignore this email. Your password stays the same.</p>
+    <p style="border-top:1px solid #d6dfd6;padding-top:16px;font-size:14px">If the button doesn’t open, copy this link into your browser:<br>
+    <a href="${escapeHtml(link)}" style="color:#175b45;word-break:break-all">${escapeHtml(link)}</a></p>
+  </div>
+</body></html>`,
     text: [
       `Hello ${name},`,
       "",

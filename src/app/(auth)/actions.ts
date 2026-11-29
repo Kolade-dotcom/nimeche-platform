@@ -148,10 +148,19 @@ export async function forgotPasswordAction(
     return { fieldErrors: flatten(parsed.error) };
   }
 
-  const member = await db.member.findUnique({
-    where: { email: parsed.data.email },
-    select: { id: true, email: true, fullName: true },
-  });
+  let member;
+  try {
+    member = await db.member.findUnique({
+      where: { email: parsed.data.email },
+      select: { id: true, email: true, fullName: true },
+    });
+  } catch (error) {
+    if (error instanceof Error && "code" in error && error.code === "P2024") {
+      console.warn("Password reset member lookup timed out (P2024).");
+      return { formError: "We couldn’t reach the membership database. Please try again in a moment." };
+    }
+    throw error;
+  }
 
   // Only sent if there is somewhere to send it, but the answer below is the
   // same either way. Anything else turns this form into a way of asking
