@@ -687,3 +687,13 @@ model Opportunity {
   @@index([closesAt])
   @@index([status, closesAt])
 }
+
+model SiteFeedback {
+  id        String   @id @default(cuid())
+  category  String
+  message   String
+  page      String
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}

@@ -116,7 +116,7 @@ export async function joinAction(
     select: { id: true },
   });
   if (existingMatric) {
-    return { fieldErrors: { matricNo: "That matric number is already linked to an account." } };
+    return { fieldErrors: { matricNo: "That matric or registration number is already linked to an account." } };
   }
 
   const member = await db.member.create({

@@ -1,5 +1,7 @@
 /* Increment the version when the offline page or its artwork changes. */
-const CACHE = "nimeche-offline-v1";
+const dashboard = new URL(self.registration.scope).pathname;
+const prefix = "nimeche-offline-" + dashboard.slice(1) + "-";
+const CACHE = prefix + "v1";
 const ASSETS = ["/offline.html", "/icons/app-192.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(
@@ -9,7 +11,7 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     for (const key of await caches.keys()) {
-      if (key.startsWith("nimeche-offline-") && key !== CACHE) await caches.delete(key);
+      if (key.startsWith(prefix) && key !== CACHE) await caches.delete(key);
     }
     await self.clients.claim();
   })());
@@ -23,7 +25,7 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET" || url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return;
   if (!url.search && ASSETS.includes(url.pathname)) {
     event.respondWith(caches.open(CACHE).then(async cache => (await cache.match(url.pathname)) || fetch(request)));
-  } else if (request.mode === "navigate" && (url.pathname === "/me" || url.pathname.startsWith("/me/"))) {
+  } else if (request.mode === "navigate" && (url.pathname === dashboard || url.pathname.startsWith(dashboard + "/"))) {
     event.respondWith(fetch(request).catch(async () => (await (await caches.open(CACHE)).match("/offline.html")) || Response.error()));
   }
 });

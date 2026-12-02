@@ -56,7 +56,7 @@ export function JoinForm() {
           autoCorrect="off"
           spellCheck={false}
           maxLength={254}
-          placeholder="firstname.lastname@tech-u.edu.ng"
+          placeholder="firstname.surname@tech-u.edu.ng"
           aria-invalid={Boolean(state.fieldErrors?.email) || undefined}
           required
         />
@@ -64,8 +64,8 @@ export function JoinForm() {
 
       <Field
         id="matricNo"
-        label="Matric number"
-        hint="Use the number on your Tech-U student ID, for example 125/22/1/0178. An executive will verify it."
+        label="Matric number / registration number"
+        hint="Enter either number as it appears on your school records."
         error={state.fieldErrors?.matricNo}
         className="join-field"
       >
@@ -74,8 +74,8 @@ export function JoinForm() {
           name="matricNo"
           inputMode="text"
           autoComplete="off"
-          placeholder="125/22/1/0178"
-          maxLength={13}
+          spellCheck={false}
+          autoCapitalize="none"
           aria-invalid={Boolean(state.fieldErrors?.matricNo) || undefined}
           required
         />
@@ -130,7 +130,7 @@ export function JoinForm() {
       </SubmitButton>
 
       <p className="text-muted-foreground text-center text-[13px]/relaxed">
-        By joining you agree we may store your name, email, matric number, department and
+        By joining you agree we may store your name, email, matric or registration number, department and
         participation record. You can export or delete it at any time.
       </p>
     </form>

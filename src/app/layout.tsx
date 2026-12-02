@@ -1,3 +1,4 @@
+import { FeedbackWidget } from "@/components/feedback-widget";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 
@@ -31,6 +32,7 @@ export default function RootLayout({
         <a className="skip-link" href="#main-content">Skip to content</a>
         <Providers>
           {children}
+          <FeedbackWidget />
           <Toaster position="top-center" />
         </Providers>
       </body>

@@ -11,13 +11,16 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 
-const dismissalKey = "nimeche-member-install-dismissed";
+
 
 interface InstallEvent extends Event {
   prompt(): Promise<void>;
 }
 
-export function MemberAppStatus() {
+export function MemberAppStatus({ executive = false }: { executive?: boolean } = {}) {
+  const dashboard = executive ? "/exco" : "/me";
+  const audience = executive ? "executive" : "member";
+  const dismissalKey = `nimeche-${audience}-install-dismissed`;
   const path = usePathname();
   const [dismissed, setDismissed] = useState(false);
   const [offline, setOffline] = useState(false);
@@ -61,7 +64,7 @@ export function MemberAppStatus() {
     detectIos();
     if (process.env.NODE_ENV === "production" && "serviceWorker" in navigator) {
       navigator.serviceWorker
-        .register("/sw.js", { scope: "/me", updateViaCache: "none" })
+        .register(executive ? "/executive-sw.js" : "/sw.js", { scope: dashboard, updateViaCache: "none" })
         .then((reg) => {
           if (ac.signal.aborted) return;
           const check = () => {
@@ -84,13 +87,13 @@ export function MemberAppStatus() {
         .catch(() => {});
     }
     return () => ac.abort();
-  }, []);
+  }, [dashboard, dismissalKey, executive]);
 
-  const showInstall = inBrowser && ((path === "/me" && !dismissed) || path === "/me/settings");
+  const showInstall = inBrowser && ((path === dashboard && !dismissed) || (!executive && path === "/me/settings"));
   if (!offline && !waiting && !showInstall) return null;
   return (
     <section
-      aria-label="Member app"
+      aria-label={`${audience} app`}
       className="bg-primary-subtle text-primary-text px-4 py-3 text-sm sm:px-6"
     >
       {offline && (
@@ -117,8 +120,8 @@ export function MemberAppStatus() {
         </div>
       )}
       {showInstall && (
-        <div className={`relative mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-2 ${path === "/me" ? "pr-12" : ""}`}>
-          {path === "/me" && (
+        <div className={`relative mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-2 ${path === dashboard ? "pr-12" : ""}`}>
+          {path === dashboard && (
             <button type="button" aria-label="Dismiss install reminder"
               className="hover:bg-surface absolute top-0 right-0 grid size-11 place-items-center rounded-md"
               onClick={() => {
@@ -128,7 +131,7 @@ export function MemberAppStatus() {
               <X size={18} aria-hidden />
             </button>
           )}
-          <p className="font-medium">Open your member dashboard from your home screen.</p>
+          <p className="font-medium">Open your {audience} dashboard from your home screen.</p>
           <Button
             variant="outline"
             size="sm"
@@ -148,14 +151,14 @@ export function MemberAppStatus() {
           >
             <Smartphone aria-hidden />
             {install && !/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)
-              ? "Install member app"
+              ? `Install ${audience} app`
               : "Install to phone"}
           </Button>
           <Dialog open={guide} onOpenChange={setGuide}>
             <DialogContent>
               <DialogTitle>Install to phone</DialogTitle>
               <DialogDescription>
-                Open this member dashboard on the phone you want to use.
+                Open this {audience} dashboard on the phone you want to use.
               </DialogDescription>
               {ios ? (
                 <p>In Safari, tap Share, choose Add to Home Screen, then tap Add.</p>

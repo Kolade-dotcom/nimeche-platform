@@ -49,7 +49,7 @@ export const joinSchema = z.object({
   matricNo: z
     .string()
     .trim()
-    .regex(/^\d{3}\/\d{2}\/[12]\/\d{4}$/, "Enter your matric number in the format 125/22/1/0178."),
+    .min(1, "Enter your matric number or registration number."),
   password,
   department: z.enum(["MECHANICAL", "MECHATRONICS"], {
     message: "Choose your department.",

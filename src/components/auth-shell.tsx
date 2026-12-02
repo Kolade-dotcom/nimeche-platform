@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CheckIcon } from "lucide-react";
 
 import { BrandLockup, BrandMark } from "@/components/brand-mark";
@@ -34,9 +35,13 @@ export function AuthShell({
           <BrandMark size={300} knockout />
         </span>
 
-        <div className="relative">
+        <Link
+          href="/"
+          aria-label="NiMechE-SF homepage"
+          className="relative inline-flex min-h-11 items-center self-start rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        >
           <BrandLockup size={44} knockout />
-        </div>
+        </Link>
 
         <h1 className="font-heading relative mt-2 text-2xl font-bold lg:text-[32px]">
           {title}

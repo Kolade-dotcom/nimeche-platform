@@ -15,7 +15,7 @@ export default function JoinPage() {
   return (
     <AuthShell
       title="Join NiMechE-SF"
-      lede="Apply with your Tech-U email and matric number. The branch reviews your application."
+      lede="Apply with your Tech-U email and either your matric number or registration number. The branch reviews your application."
       points={[
         "One password, no confirm box, no rules to decode",
         "An executive reviews new members within 48 hours",

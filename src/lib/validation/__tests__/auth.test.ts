@@ -57,6 +57,14 @@ describe("joining", () => {
     expect(joinSchema.safeParse(valid).success).toBe(true);
   });
 
+  it("accepts registration numbers longer than the old matric format", () => {
+    expect(joinSchema.parse({ ...valid, matricNo: "Reg-2026/A01234567" }).matricNo).toBe("Reg-2026/A01234567");
+  });
+
+  it("requires a student number", () => {
+    expect(joinSchema.safeParse({ ...valid, matricNo: "  " }).success).toBe(false);
+  });
+
   it("refuses a password under eight characters", () => {
     expect(joinSchema.safeParse({ ...valid, password: "seven77" }).success).toBe(false);
   });

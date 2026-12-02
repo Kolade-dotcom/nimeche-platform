@@ -13,6 +13,7 @@ export default async function TechAdminPage() {
         <h1 className="font-heading mt-1 text-3xl font-bold">Admin dashboard</h1>
         <p className="text-muted-foreground mt-2">Technical administration for the platform.</p>
       </div>
+      <Link href="/admin/feedback" className="font-semibold text-primary-text underline">Read site feedback</Link>
       <Card>
         <CardHeader><CardTitle>Platform settings</CardTitle></CardHeader>
         <CardContent>
