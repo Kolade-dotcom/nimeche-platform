@@ -1,6 +1,8 @@
 import type { LucideIcon } from "lucide-react";
 import {
   AwardIcon,
+  TrophyIcon,
+  CakeIcon,
   BriefcaseIcon,
   CalendarIcon,
   ImageIcon,
@@ -29,6 +31,8 @@ export const ADMIN_NAV_ITEMS: AdminNavItem[] = [
   { href: "/exco/projects", label: "Projects", icon: FolderKanbanIcon },
   { href: "/exco/certificates", label: "Certificates", icon: AwardIcon },
   { href: "/exco/opportunities", label: "Opportunities", icon: BriefcaseIcon },
+  { href: "/exco/games", label: "Trivia nights", icon: TrophyIcon },
+  { href: "/exco/birthdays", label: "Birthdays", icon: CakeIcon },
   { href: "/exco/gallery", label: "Gallery", icon: ImageIcon },
 ];
 

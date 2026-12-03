@@ -30,7 +30,7 @@ export function dateParts(date: Date): { day: string; month: string } {
 
 /** "7:30am", or "" for a time nobody set. */
 export function clockTime(date: Date): string {
-  return format(date, "h:mmaaa");
+  return date.toLocaleTimeString("en-US", { timeZone: "Africa/Lagos", hour: "numeric", minute: "2-digit", hour12: true }).toLowerCase();
 }
 
 /** Greeting keyed to the hour, because "Good evening" at 9am reads as a bug. */

@@ -259,6 +259,8 @@ model ActivitySkill {
 /// can register, and `status` moves to ACTIVE only once an executive has
 /// verified them against the department roll (dev plan section 6.1).
 model Member {
+  triviaWins TriviaNight[]
+  birthday BirthdayPreference?
   id       String @id @default(cuid())
   email    String @unique
   fullName String
@@ -696,4 +698,21 @@ model SiteFeedback {
   createdAt DateTime @default(now())
 
   @@index([createdAt])
+}
+
+model TriviaNight {
+  date String @id
+  winnerId String
+  winner Member @relation(fields: [winnerId], references: [id])
+  reward String?
+  acknowledged Boolean @default(false)
+}
+
+model BirthdayPreference {
+  memberId String @id
+  member Member @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  month Int
+  day Int
+  publicGreeting Boolean @default(false)
+  photo Bytes?
 }

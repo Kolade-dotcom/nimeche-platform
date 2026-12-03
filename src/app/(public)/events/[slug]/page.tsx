@@ -1,3 +1,5 @@
+import { clockTime } from "@/lib/format";
+import { registrationOpen } from "@/lib/events/registration-window";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { format } from "date-fns";
@@ -37,7 +39,7 @@ export default async function EventDetailPage({ params }: Props) {
   const event = await getEventBySlug(slug);
   if (!event) notFound();
 
-  const isUpcoming = event.startsAt >= new Date();
+  const isUpcoming = registrationOpen(event);
   const kindLabel = KIND_LABELS[event.kind];
 
   // JSON-LD structured data
@@ -116,8 +118,8 @@ export default async function EventDetailPage({ params }: Props) {
 
             <dt className="text-muted-foreground font-semibold">Time</dt>
             <dd>
-              {format(event.startsAt, "h:mm a")}
-              {event.endsAt ? ` – ${format(event.endsAt, "h:mm a")}` : ""}
+              {clockTime(event.startsAt)}
+              {event.endsAt ? ` – ${clockTime(event.endsAt)}` : ""} WAT
             </dd>
 
             {event.location && (

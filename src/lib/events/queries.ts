@@ -84,7 +84,7 @@ export const getEventBySlug = cache(async function getEventBySlug(
       // Event has no standalone description column — use summary as description
       _count: {
         select: {
-          registrations: true,
+          registrations: { where: { cancelledAt: null } },
           attendance: true,
         },
       },

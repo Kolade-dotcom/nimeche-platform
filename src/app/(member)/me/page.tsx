@@ -1,3 +1,4 @@
+import { Recognition } from "@/components/member/recognition";
 import Link from "next/link";
 import type { Metadata } from "next";
 import {
@@ -58,6 +59,7 @@ export default async function DashboardPage() {
         </p>
       </div>
 
+      <Recognition />
       <div className="mb-5 grid gap-4 lg:grid-cols-2">
         <Card className="gap-4 p-5">
           <div className="flex items-start gap-3">

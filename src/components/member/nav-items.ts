@@ -1,6 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import {
   AwardIcon,
+  TrophyIcon,
   BriefcaseIcon,
   CalendarDaysIcon,
   HistoryIcon,
@@ -41,6 +42,7 @@ export const MAIN_NAV: NavItem[] = [
     short: "Certificates",
     icon: AwardIcon,
   },
+  { href: "/me/games", label: "Games", short: "Games", icon: TrophyIcon },
   { href: "/me/skills", label: "My skills", short: "Skills", icon: SparklesIcon },
   {
     href: "/me/opportunities",

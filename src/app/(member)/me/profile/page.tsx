@@ -59,6 +59,7 @@ export default async function MemberProfilePage() {
 
   return (
     <>
+      <Link className="inline-block underline" href="/me/profile/birthday">Birthday wishes and photo preferences</Link>
       <div className="mb-7 flex flex-wrap items-start gap-5">
         <MemberAvatar fullName={member.fullName} size={72} />
         <div className="flex min-w-0 flex-[1_1_240px] flex-col gap-2">

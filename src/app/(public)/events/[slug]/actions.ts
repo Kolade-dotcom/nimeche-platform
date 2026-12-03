@@ -1,5 +1,6 @@
 "use server";
 
+import { registrationOpen } from "@/lib/events/registration-window";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
 
@@ -20,25 +21,27 @@ export async function registerForEvent(
   const memberId = session.user.id;
 
   try {
-    const existing = await db.registration.findUnique({
-      where: { memberId_eventId: { memberId, eventId } },
-    });
-
-    if (existing) {
-      if (existing.cancelledAt === null) {
-        // Already registered, treat as success
-        return { ok: true };
-      }
-      // Re-activate a cancelled registration
-      await db.registration.update({
-        where: { id: existing.id },
-        data: { cancelledAt: null },
+    return await db.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM "Event" WHERE id=${eventId} FOR UPDATE`;
+      const event = await tx.event.findUnique({ where: { id: eventId } });
+      if (!event || event.status !== "PUBLISHED" || !registrationOpen(event))
+        return { error: "Registration is closed." };
+      const where = { memberId_eventId: { memberId, eventId } };
+      const existing = await tx.registration.findUnique({ where });
+      if (existing && !existing.cancelledAt) return { ok: true as const };
+      if (
+        event.capacity !== null &&
+        (await tx.registration.count({ where: { eventId, cancelledAt: null } })) >=
+          event.capacity
+      )
+        return { error: "This event is full." };
+      await tx.registration.upsert({
+        where,
+        create: { memberId, eventId },
+        update: { cancelledAt: null },
       });
-    } else {
-      await db.registration.create({ data: { memberId, eventId } });
-    }
-
-    return { ok: true };
+      return { ok: true as const };
+    });
   } catch (err) {
     console.error("[registerForEvent]", err);
     return { error: "Registration failed — please try again." };
